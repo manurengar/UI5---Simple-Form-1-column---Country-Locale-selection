@@ -1,0 +1,8 @@
+<mvc:View controllerName="mrg.strada.mrg.strada.controller.App" displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Shell id="mainShell">
+        <App id="app">
+        </App>
+    </Shell>
+</mvc:View>

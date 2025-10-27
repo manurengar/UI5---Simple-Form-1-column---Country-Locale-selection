@@ -1,0 +1,46 @@
+<mvc:View xmlns:core="sap.ui.core"
+    xmlns:form="sap.ui.layout.form" controllerName="mrg.strada.mrg.strada.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <Panel id="mainPanel" headerText="Personnel Information" expandable="true" expanded="true">
+                <form:SimpleForm id="mainSimpleForm" layout="ColumnLayout" columnsXL="1" columnsL="1" columnsM="1">
+                    <form:toolbar>
+                        <Toolbar id="mainToolbar">
+                            <content>
+                                <ToolbarSpacer id="mainToolbarspace"></ToolbarSpacer>
+                                <Button id="mainBtnEdit" press=".onEdit" text="Edit" icon="sap-icon://edit"></Button>
+                            </content>
+                        </Toolbar>
+                    </form:toolbar>
+                    <form:content>
+                        <core:Title id="TitleGeneralData" text="General Data"></core:Title>
+                        <Label id="firstNameLabel" text="First Name"></Label>
+                        <Input id="firstNameInput" placeholder="Jhon" enabled="{isEnabled>/isEnabled}"></Input>
+                        <Label id="lastNameLabel" text="Last Name"></Label>
+                        <Input id="lastNameInput" placeholder="Doe" enabled="{isEnabled>/isEnabled}"></Input>
+                        <Label id="birthDateLabel" text="Birth Date"></Label>
+                        <DatePicker placeholder="Enter date" width="35%" enabled="{isEnabled>/isEnabled}" value="" id="birthDateInput" />
+                        <core:Title id="TitleAddress" text="Addess"></core:Title>
+                        <Label id="postalCodeLabel" text="Postal Code"></Label>
+                        <Input id="postalCodeInput" placeholder="23430" enabled="{isEnabled>/isEnabled}"></Input>
+                        <Label id="streetLabel" text="Street"></Label>
+                        <Input id="streetInput" placeholder="21st street" enabled="{isEnabled>/isEnabled}"></Input>
+                        <Label id="regionLabel" text="Region"></Label>
+                        <Input id="regionInput" placeholder="Andalucia" enabled="{isEnabled>/isEnabled}"></Input>
+                        <Label id="countryLabel" text="Country"></Label>
+                        <ComboBox id="countryInput" enabled="{isEnabled>/isEnabled}" placeholder="Select a country" items="{LocaleCountry>/countries}" showSecondaryValues="true" filterSecondaryValues="true">
+                            <core:ListItem id="countryItem" key="{LocaleCountry>key}" text="{LocaleCountry>name}" additionalText="{LocaleCountry>key}" />
+                        </ComboBox>
+                        <core:Title id="TitleFamily" text="Family"></core:Title>
+                        <Label id="ChildrenLabel" text="Number of children"></Label>
+                        <StepInput enabled="{isEnabled>/isEnabled}" width="25%" min="0" max="10" id="ChildrenInput"></StepInput>
+                        <Label id="MarriedLabel" text="Married"></Label>
+                        <CheckBox id="MarriedInput" enabled="{isEnabled>/isEnabled}"></CheckBox>
+                    </form:content>
+                </form:SimpleForm>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>
